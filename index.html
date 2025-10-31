@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shrishti Tech Fest — All Events</title>
+<meta name="description" content="Shrishti Tech Fest — 30 Events: AI, Design & Art, Coding & Debugging. Full instructions and modals." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071026; --muted:#9fb0cc; --accent1:#7c3aed; --accent2:#06b6d4; --glass:rgba(255,255,255,0.03);
+  --card:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  --max:1200px;
+  --glow:0 12px 50px rgba(124,58,237,0.12);
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto;background:
+  radial-gradient(800px 350px at 5% 5%, rgba(124,58,237,0.06), transparent 10%),
+  radial-gradient(700px 300px at 110% 90%, rgba(6,182,212,0.03), transparent 8%),var(--bg);
+  color:#e7f2ff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;padding-bottom:120px;
+}
+.container{max-width:var(--max);margin:28px auto;padding:18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;color:#021025;font-weight:800;box-shadow:var(--glow)}
+.title h1{margin:0;font-size:20px} .subtitle{color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;align-items:center}
+.btn{background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:10px 14px;border-radius:12px;color:#021025;font-weight:700;border:0;cursor:pointer;box-shadow:var(--glow)}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+.hero{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px;border:1px solid var(--glass);display:flex;gap:16px;align-items:center;justify-content:space-between}
+.hero .lead{max-width:68%}
+.hero h2{margin:0;font-size:26px}
+.hero p{color:var(--muted);margin-top:8px}
+.countdown{background:#041025;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);text-align:center;min-width:200px}
+.count-big{font-weight:800;font-size:16px}
+
+.controls-search{display:flex;gap:8px;align-items:center}
+.search{padding:8px 12px;border-radius:10px;background:#021025;border:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+.filter-btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer}
+
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:18px}
+@media(max-width:980px){ .grid{grid-template-columns:1fr} .hero .lead{max-width:100%} }
+
+.sidebar{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass)}
+.cat{display:flex;flex-direction:column;gap:8px}
+.cat button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted)}
+.cat button.active{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#021025;font-weight:700}
+
+.main{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.stats{color:var(--muted)}
+.categories-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cat-chip{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);color:var(--muted);cursor:pointer}
+.cat-chip.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021025;font-weight:700}
+
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);transition:transform .14s ease}
+.card:hover{transform:translateY(-6px)}
+.card h3{margin:0;font-size:15px}
+.meta{color:var(--muted);font-size:13px;margin-top:6px}
+.ev-actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+.small-btn{padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer}
+.open-line{color:var(--muted);margin-top:8px;max-height:0;overflow:hidden;transition:all .26s ease}
+.open-line.open{max-height:220px;padding-top:8px}
+
+footer{margin-top:18px;color:var(--muted);text-align:center}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.7),rgba(2,6,23,0.9));display:grid;place-items:center;z-index:90}
+.modal{width:96%;max-width:980px;background:linear-gradient(180deg,#041026,#07112a);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 80px rgba(2,6,23,0.8)}
+.modal h3{margin:0}
+.modal .sec{margin-top:12px}
+.rules li{margin:6px 0;color:var(--muted)}
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table th{ text-align:left;padding:8px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.03) }
+.table td{padding:8px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+/* to-top */
+.to-top{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:12px;border-radius:12px;cursor:pointer;box-shadow:var(--glow);display:none;z-index:92}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div class="title">
+          <h1>Shrishti Tech Fest — All Events</h1>
+          <div class="subtitle">30 curated events — AI · Design & Art · Coding & Debugging — click any event for full details</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-search">
+          <input id="search" class="search" placeholder="Search events, tags, or keywords" />
+          <select id="categoryFilter" class="filter-btn">
+            <option value="All">All Categories</option>
+            <option value="AI">AI</option>
+            <option value="Design">Design</option>
+            <option value="Code">Coding</option>
+          </select>
+        </div>
+        <button class="ghost" onclick="downloadAll()">Export JSON</button>
+        <button class="btn" id="registerAll" onclick="window.open('https://forms.gle/your-form-link','_blank')">Register</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="lead">
+        <h2>Full Event Guide — <span style="background:linear-gradient(90deg,var(--accent2),var(--accent1));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800">Shrishti 2025</span></h2>
+        <p class="subtitle">Browse by category, expand a brief summary, or open <strong>Full Details</strong> for printable rules, requirements, judging criteria and award ideas.</p>
+      </div>
+      <div class="countdown">
+        <div class="count-big" id="big-count">-- : -- : -- : --</div>
+        <div class="subtitle" id="fest-date">Date: Dec 05, 2025</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <aside class="sidebar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <strong>Categories</strong>
+          <span class="subtitle" id="totalCount">30 events</span>
+        </div>
+
+        <div class="cat">
+          <button class="active" data-cat="All" onclick="setFilter('All',this)">All Events</button>
+          <button data-cat="AI" onclick="setFilter('AI',this)">Artificial Intelligence (10)</button>
+          <button data-cat="Design" onclick="setFilter('Design',this)">Design & Art (10)</button>
+          <button data-cat="Code" onclick="setFilter('Code',this)">Coding & Debugging (10)</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <strong>Quick Actions</strong>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-direction:column">
+            <button class="ghost" onclick="printPage()">Print Page</button>
+            <button class="ghost" onclick="document.getElementById('search').value=''; filterAndRender();">Clear Search</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;color:var(--muted)">
+          <div><strong>Organizer Notes</strong></div>
+          <ul style="margin-top:8px">
+            <li>Update registration link(s) at top (replace placeholder).</li>
+            <li>Modify fest date in the script (line near countdown).</li>
+            <li>Use Export JSON for integration or printing judge cards.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <div class="categories-row" id="chips"></div>
+          <div class="stats" id="statsText">Showing: All · 30 events</div>
+        </div>
+
+        <div class="events" id="eventsGrid">
+          <!-- Event cards inserted by JS -->
+        </div>
+      </main>
+    </div>
+
+    <footer>© Shrishti Tech Fest — Built for organizers — edit & reuse</footer>
+  </div>
+
+  <div class="to-top" id="toTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+  <div id="modal-root" style="display:none"></div>
+
+<script>
+/* ============================
+  Data arrays for all 30 events
+  Each event object:
+  { id, category, title, summary, details: { overview, duration, team, how[], rules[], benefits[], requirements[], judging:[[name,desc,marks]], awards[] } }
+  ============================ */
+
+/* --- AI events (10) --- */
+/* These are taken from the earlier AI detailed content */
+const AI_EVENTS = [
+  {
+    id:'ai1', category:'AI',
+    title:'AI Ideathon — Innovate with Intelligence',
+    summary:'Team pitch ideathon: ideate and present AI solutions to real problems.',
+    details:{
+      overview:'Teams design AI-driven solutions addressing a real-world problem; emphasis on innovation and feasibility.',
+      duration:'3 hours (ideation + pitch)',
+      team:'2–4 members',
+      how:[
+        'Briefing & problem statements released at start.',
+        'Teams brainstorm and prepare a short prototype concept or mockup.',
+        'Submit slides (max 5) and give a 5-minute pitch to judges.'
+      ],
+      rules:['Solution must involve AI/ML components.','Work should be original and produced during the event.','No use of pre-trained full products as the core submission.'],
+      benefits:['Fosters cross-disciplinary collaboration and entrepreneurship.','Generates campus-level innovation and incubator ideas.'],
+      requirements:['Projector & AV for pitches, whiteboards, internet, markers.','Judging panel (2–3), timekeeper, submission portal.'],
+      judging:[['Innovation','Novelty and uniqueness',25],['Feasibility','Practical implementation potential',25],['Impact','Social or business usefulness',25],['Presentation','Clarity and communication',25]],
+      awards:['Best Innovative Idea','Best Social Impact','Best Presentation']
+    }
+  },
+  {
+    id:'ai2', category:'AI',
+    title:'PromptCraft — AI Prompt Design Battle',
+    summary:'Design precise & creative prompts for LLMs / generative AIs; judged on output quality.',
+    details:{
+      overview:'Speed + creativity contest focused on building effective prompts for LLMs or generative image models.',
+      duration:'45–60 minutes', team:'Individual or pair',
+      how:['Theme revealed each round.','Craft prompts within time limits and submit generated outputs.','Top entries present prompt + output to judges.'],
+      rules:['Only text prompt design allowed.','Submit prompt text and AI output.','No copying from public sources.'],
+      benefits:['Teaches prompt-engineering skills.','Improves precise instruction writing.'],
+      requirements:['Internet access to LLMs / image generators.','Laptop for each participant and projector.'],
+      judging:[['Creativity','Originality & idea quality',30],['Prompt Engineering','Clarity and precision',30],['Output Quality','How well output matches',30],['Presentation','Explain rationale',10]],
+      awards:['Master of Prompts','Creative Crafter','Logical Linguist']
+    }
+  },
+  {
+    id:'ai3', category:'AI',
+    title:'Predict-a-Thon — ML Model Challenge',
+    summary:'Build and submit models on a provided dataset; ranked by predictive accuracy.',
+    details:{
+      overview:'Teams receive dataset & problem; prepare models and submit predictions.',
+      duration:'3–4 hours', team:'2–3 members',
+      how:['Dataset and metric provided at start.','Perform EDA, train models, submit predictions (.csv).','Top teams present modeling choices to judges.'],
+      rules:['Only organizer-provided datasets allowed.','Code should be reproducible; pre-trained models use as allowed.','Submissions include notebooks/scripts.'],
+      benefits:['Builds data science pipeline skills.','Useful for internships and projects.'],
+      requirements:['Laptops with Python & ML libraries, stable internet.','Drive for data distribution.'],
+      judging:[['Accuracy','Primary metric score',40],['Feature Engineering','Clever preprocessing',20],['Code Quality','Reproducible & readable',20],['Presentation','Clear explanation',20]],
+      awards:['Data Dominator','Smart Predictor','Model Maestro']
+    }
+  },
+  {
+    id:'ai4', category:'AI',
+    title:'Chatbot Clash — Build a Conversational Agent',
+    summary:'Create a domain-specific chatbot; judged on flow, utility and UX.',
+    details:{
+      overview:'Design and demo a chatbot covering intents, fallback handling, and context.',
+      duration:'3 hours', team:'2–3 members',
+      how:['Domain given at start.','Design intents and flows; implement with Dialogflow/Rasa or Python.','Live demo with sample queries.'],
+      rules:['No full pre-built bots; templates allowed if extended in-event.','No sensitive personal data use.'],
+      benefits:['Encourages automation for campus services.','Winning bots can be deployed on campus.'],
+      requirements:['Laptop, internet, optional cloud platforms.','Test cases for evaluation.'],
+      judging:[['Functionality','Handles required intents',35],['UX','Naturalness of responses',25],['Innovation','Extra features',20],['Demo','Live performance',20]],
+      awards:['Best Bot Builder','Creative Conversationist']
+    }
+  },
+  {
+    id:'ai5', category:'AI',
+    title:'GAN Gala — AI Art Generation Challenge',
+    summary:'Create AI-generated artwork to a theme using GANs or generative tools.',
+    details:{
+      overview:'Participants create expressive visuals using generative AI systems aligned to a theme.',
+      duration:'2 hours', team:'Solo or duo',
+      how:['Theme revealed before start.','Produce one final artwork; submit prompt/seed/notes.','Finals display art on screen.'],
+      rules:['Artwork must be AI-generated; disclose manual edits.','No NSFW or copyrighted content.'],
+      benefits:['Bridges tech & arts; attracts design students.','Showcases creative AI uses.'],
+      requirements:['Internet, accounts for image tools, projector.'],
+      judging:[['Creativity','Original concept',30],['Visual Appeal','Composition',25],['Prompt Craft','Clarity of prompt',25],['Theme Fit','Relevance',20]],
+      awards:['AI Visionary Artist','Digital Dreamweaver']
+    }
+  },
+  {
+    id:'ai6', category:'AI',
+    title:'Computer Vision Quest — Image Recognition Challenge',
+    summary:'Solve CV tasks (detection/classification) using provided datasets & techniques.',
+    details:{
+      overview:'Teams implement or fine-tune models to tackle vision tasks and demonstrate results.',
+      duration:'3 hours', team:'2–3 members',
+      how:['Task & dataset released at start.','Train/validate and demo performance.','Optional explainability visualizations.'],
+      rules:['Only provided data allowed; code must be documented.','GPU resources may be limited.'],
+      benefits:['Practical CV experience for robotics/healthcare.','Improves employable skills.'],
+      requirements:['Laptops/GPU workstations, Python & CV libraries, dataset access.'],
+      judging:[['Accuracy','Performance metric',40],['Explainability','Visualizations',20],['Efficiency','Inference time',20],['Presentation','Demo clarity',20]],
+      awards:['Vision Master','Pixel Genius']
+    }
+  },
+  {
+    id:'ai7', category:'AI',
+    title:'NLP Wordplay — Text Intelligence Challenge',
+    summary:'Build an NLP solution (sentiment, summarization, classification) on provided text datasets.',
+    details:{
+      overview:'Participants create NLP models for a given task and evaluate results.',
+      duration:'2 hours', team:'1–2 members',
+      how:['Task and dataset shared.','Preprocess, train and submit evaluation metrics and demo.'],
+      rules:['Only provided text resources permitted.','No external scraped data.'],
+      benefits:['Strengthens NLP & HuggingFace skills.','Useful for chatbots and automation projects.'],
+      requirements:['Laptops, Python, NLP libraries (transformers, spaCy).'],
+      judging:[['Accuracy','Evaluation performance',40],['Preprocessing','Feature engineering',20],['Interpretability','Explain predictions',20],['Presentation','Delivery',20]],
+      awards:['Text Tactician','NLP Ninja']
+    }
+  },
+  {
+    id:'ai8', category:'AI',
+    title:'Reinforcement Learning Race — Train the Agent',
+    summary:'Train an RL agent to complete tasks in an environment; best agent wins.',
+    details:{
+      overview:'Teams implement RL algorithms to train agents and compare performance.',
+      duration:'3–4 hours', team:'2 members',
+      how:['Environment & base code provided.','Implement policies (DQN,PPO), train and iterate, final evaluation runs.'],
+      rules:['No pre-trained agents unless allowed.','Document hyperparameters & logs.'],
+      benefits:['RL & simulation experience valuable for robotics/gaming.','Encourages experimentation.'],
+      requirements:['GPU machines or cloud, Python & RL libraries.'],
+      judging:[['Performance','Score/completion',40],['Stability','Convergence & logs',25],['Algorithm Choice','Innovation',20],['Presentation','Explainability',15]],
+      awards:['RL Mastermind','Smart Agent Engineer']
+    }
+  },
+  {
+    id:'ai9', category:'AI',
+    title:'AI for Social Good — Impact Hackathon',
+    summary:'Prototype AI solutions addressing social or environmental issues; judged by impact & feasibility.',
+    details:{
+      overview:'Teams propose, prototype and pitch AI projects targeting social challenges.',
+      duration:'4 hours', team:'3–4 members',
+      how:['Problem statements/local data provided.','Produce prototype or mockup and pitch impact & deployment plan.'],
+      rules:['Address real-world social issues; cite data sources and ethics.','Plagiarism disqualifies.'],
+      benefits:['Promotes socially responsible tech and NGO partnerships.','Builds community-impact projects.'],
+      requirements:['Computers, internet, projector, domain mentors (optional).'],
+      judging:[['Impact','Benefit to society',35],['Feasibility','Practical steps',25],['Innovation','Novelty',20],['Presentation','Clarity',20]],
+      awards:['AI Changemaker','Sustainable Tech Hero']
+    }
+  },
+  {
+    id:'ai10', category:'AI',
+    title:'AI Ethics Debate — Responsible Intelligence',
+    summary:'Team debate on AI ethics: regulation, bias, surveillance and the future of work.',
+    details:{
+      overview:'Structured debate on AI ethics topics; teams prepare arguments and rebuttals.',
+      duration:'1.5 hours', team:'2 per side',
+      how:['Topic assigned 30 minutes prior.','Prepare opening, rebuttal and closing statements.','Judges score on logic and delivery.'],
+      rules:['Respectful discourse only; time limits enforced.','No defamatory content.'],
+      benefits:['Promotes critical thinking, public speaking and ethical awareness.'],
+      requirements:['Room with mic, timer, printed topic slips, judge scorecards.'],
+      judging:[['Argument Strength','Evidence & reasoning',30],['Rebuttal','Responsiveness',25],['Clarity','Speech quality',25],['Teamwork','Coordination',20]],
+      awards:['Ethical Visionary','Rational Debater']
+    }
+  }
+];
+
+/* --- Design & Art events (10) --- */
+/* Using earlier provided content; expanded to structured details */
+const DESIGN_EVENTS = [
+  {
+    id:'d1', category:'Design',
+    title:'UI/UX Blitz',
+    summary:'Design 3–5 app screens from a prompt focusing on usability & flow.',
+    details:{
+      overview:'Rapid design challenge to create usable interfaces and user flows from a brief.',
+      duration:'2 hours', team:'Solo or 2',
+      how:['Prompt provided at start.','Design screens in Figma/Adobe XD, produce clickable prototypes if possible.','Present design rationale and user flow.'],
+      rules:['No pre-made templates; original design.','Time limit enforced.'],
+      benefits:['Builds UI/UX skills and portfolios.','Encourages usability-first thinking.'],
+      requirements:['Laptops with Figma/Adobe XD, projector for presentation.'],
+      judging:[['Usability','Flow and navigation',25],['Visual Design','Typography & layout',25],['Innovation','Creative solutions',20],['Presentation','Storytelling',20],['Time','On time',10]],
+      awards:['Pixel Perfectionist','Design Thinker']
+    }
+  },
+  {
+    id:'d2', category:'Design',
+    title:'3D Sculpting Showdown',
+    summary:'Model and texture a themed 3D asset in Blender or ZBrush.',
+    details:{
+      overview:'Timed 3D modeling competition focusing on concept-to-model pipeline.',
+      duration:'3 hours', team:'Solo',
+      how:['Theme revealed, create 3D model & basic texture.','Submit rendered views and source file.'],
+      rules:['No external paid models; cite assets if used.','Time limit strict.'],
+      benefits:['Develops 3D modeling & pipeline skills.','Attracts animation/game enthusiasts.'],
+      requirements:['PC with Blender/ZBrush, render setup.'],
+      judging:[['Modeling','Topology & detail',35],['Texturing','UV & materials',25],['Creativity','Concept & execution',20],['Presentation','Renders',20]],
+      awards:['3D Maestro','Sculpting Star']
+    }
+  },
+  {
+    id:'d3', category:'Design',
+    title:'AR Filter Fiesta',
+    summary:'Create a social-media AR filter with Spark AR or Lens Studio.',
+    details:{
+      overview:'Design and deliver an interactive AR filter ready for social platforms.',
+      duration:'3 hours', team:'Solo',
+      how:['Build AR filter, test on device, submit package & demo.','Judges test interaction and novelty.'],
+      rules:['Use official SDKs; no harmful content.','Provide demo video if device issues arise.'],
+      benefits:['Boosts social visibility and practical AR skills.','Great for marketing portfolios.'],
+      requirements:['Laptop, Spark AR/Lens Studio installed, testing device.'],
+      judging:[['Interactivity','Engagement & usability',30],['Creativity','Original idea',25],['Stability','No glitches',20],['Demo','Presentation',25]],
+      awards:['AR Innovator','Filter Maestro']
+    }
+  },
+  {
+    id:'d4', category:'Design',
+    title:'VR World Builders',
+    summary:'Create a small immersive VR environment (Unity/Unreal) around a theme.',
+    details:{
+      overview:'Teams craft an immersive scene with interaction for VR or desktop playback.',
+      duration:'4 hours', team:'2–4',
+      how:['Receive theme, build environment & basic interaction, demo in headset or desktop.'],
+      rules:['Pre-made assets allowed if credited.','Ensure safe content for viewers.'],
+      benefits:['Hands-on immersive media experience.','Prepares for AR/VR careers.'],
+      requirements:['PCs with Unity/Unreal, optional VR headset.'],
+      judging:[['Immersion','Engagement & interaction',30],['Visuals','Art & lighting',25],['Originality','Concept',20],['Functionality','Working demo',25]],
+      awards:['Immersion Champion','VR Visionary']
+    }
+  },
+  {
+    id:'d5', category:'Design',
+    title:'Digital Illustration Duel',
+    summary:'Live digital painting on a prompt; judged for creativity & technique.',
+    details:{
+      overview:'Artists compete head-to-head creating digital illustrations in a timed format.',
+      duration:'2 hours', team:'Solo',
+      how:['Prompt assigned; work live; final piece submitted.','Audience/judges vote.'],
+      rules:['No traced or stock elements; pure original work.','Tablets allowed.'],
+      benefits:['Showcases illustration skills and storytelling.'],
+      requirements:['Drawing tablets, art software, projector display.'],
+      judging:[['Technique','Brushwork & skill',30],['Concept','Narrative & idea',30],['Color & composition',20],['Completion','Polish',20]],
+      awards:['Illustration Champion','Digital Painter']
+    }
+  },
+  {
+    id:'d6', category:'Design',
+    title:'Tech-Fashion Fusion',
+    summary:'Design wearables that combine fashion & basic electronics (LEDs, sensors).',
+    details:{
+      overview:'Teams design wearable prototypes integrating tech elements and aesthetics.',
+      duration:'4 hours', team:'2–4',
+      how:['Create concept & prototype; present mini-runway or video demo.'],
+      rules:['Safety first; use low-voltage components.','Disclose materials & wiring.'],
+      benefits:['Interdisciplinary creativity; potential campus showcases.'],
+      requirements:['Craft supplies, LEDs, microcontrollers (e.g., Arduino), sewing tools.'],
+      judging:[['Design','Aesthetics & fit',25],['Tech','Functionality & integration',30],['Innovation','Novel use of tech',25],['Presentation','Runway/demo',20]],
+      awards:['Fashion-Tech Star','Wearable Innovator']
+    }
+  },
+  {
+    id:'d7', category:'Design',
+    title:'Infographic Challenge',
+    summary:'Convert a dataset into a clear & engaging infographic in 90 minutes.',
+    details:{
+      overview:'Designers transform complex information into visual stories.',
+      duration:'90 minutes', team:'Solo',
+      how:['Dataset given; produce a one-page infographic using design tools.','Include clear citations & insights.'],
+      rules:['Cite sources; no plagiarized visuals.','One page only.'],
+      benefits:['Data visualization skills useful in journalism & research.'],
+      requirements:['Laptop with design tools, internet for reference.'],
+      judging:[['Clarity','Information hierarchy',30],['Design','Visual appeal',30],['Accuracy','Correct representation of data',20],['Creativity','Unique presentation',20]],
+      awards:['InfoViz Pro','Data Storyteller']
+    }
+  },
+  {
+    id:'d8', category:'Design',
+    title:'Logo & Brand Sprint',
+    summary:'Create a brand kit (logo, colors, tagline) for a brief in 2 hours.',
+    details:{
+      overview:'Rapid branding challenge producing logo & minimal identity system.',
+      duration:'2 hours', team:'Solo or duo',
+      how:['Receive brief; create logo, color palette, tagline, and mock-up usage.','Present in 3 minutes.'],
+      rules:['Original designs only.','No stock logos.'],
+      benefits:['Portfolio-ready branding work for startups & events.'],
+      requirements:['Design tools, presentation setup.'],
+      judging:[['Brand Fit','Appropriateness to brief',30],['Creativity','Original concepts',25],['Execution','Polish & variants',25],['Presentation','Clarity',20]],
+      awards:['Brand Sprint Winner','Logo Maestro']
+    }
+  },
+  {
+    id:'d9', category:'Design',
+    title:'Kinetic Typography Contest',
+    summary:'Animate a short text-based video (30–60s) emphasizing motion and rhythm.',
+    details:{
+      overview:'Animate expressive text into a short motion-graphics clip.',
+      duration:'2–3 hours', team:'Solo',
+      how:['Create a 30–60s kinetic typography video on the theme.','Use royalty-free audio only.'],
+      rules:['Max length 1 minute.','Cite audio & fonts.'],
+      benefits:['Animation & motion design portfolio work.'],
+      requirements:['After Effects or alternative motion tools, projector.'],
+      judging:[['Motion','Timing & rhythm',30],['Design','Typography & layout',25],['Creativity','Concept',25],['Sync','Audio-visual sync',20]],
+      awards:['Motion Maestro','Typography Star']
+    }
+  },
+  {
+    id:'d10', category:'Design',
+    title:'Website Redesign Challenge',
+    summary:'Redesign a poor website’s homepage + 2 subpages into usable mockups.',
+    details:{
+      overview:'Participants improve UI/UX of a bad site and present functional mockups or prototypes.',
+      duration:'3 hours', team:'1–3',
+      how:['Given site, create mockups/prototype, explain UX improvements and accessibility.'],
+      rules:['Original redesign; no copying existing designs.','Cite inspiration if used.'],
+      benefits:['Real-world UX problem solving and portfolio material.'],
+      requirements:['Design tools, internet, projector for presentation.'],
+      judging:[['Usability','Improved navigation',30],['Visuals','Aesthetics',25],['Accessibility','Considerations',20],['Presentation','Clarity',25]],
+      awards:['UX Visionary','Redesign Champ']
+    }
+  }
+];
+
+/* --- Coding & Debugging events (10) --- */
+const CODE_EVENTS = [
+  {
+    id:'c1', category:'Code',
+    title:'Competitive Programming Clash',
+    summary:'Speed-coding contest: 3–5 algorithmic problems solved in time.',
+    details:{
+      overview:'Fast-paced algorithm contest testing logic, data structures and optimization.',
+      duration:'90 minutes', team:'Individual',
+      how:['Solve problems on judge platform; scoreboard ranks by solved & time.'],
+      rules:['Individual; any language; penalties for wrong submissions.'],
+      benefits:['Prepares students for placements & coding interviews.'],
+      requirements:['PCs with IDEs, online judge or local judge server.'],
+      judging:[['Correctness','Problem solving',60],['Efficiency','Complexity & speed',20],['Robustness','Edge cases',20]],
+      awards:['Champion Coder','Speed Solver']
+    }
+  },
+  {
+    id:'c2', category:'Code',
+    title:'Bug Bounty Hunt',
+    summary:'Find and fix bugs in supplied code snippets; points per valid fix.',
+    details:{
+      overview:'Debugging-focused contest to locate logical/syntax bugs and fix them quickly.',
+      duration:'60 minutes', team:'Solo',
+      how:['Given buggy programs; participants submit fixed versions and explanations.'],
+      rules:['No internet except docs; plagiarism disqualifies.'],
+      benefits:['Improves debugging & QA mindset.'],
+      requirements:['Laptops with compilers, prepared buggy code.'],
+      judging:[['Fixes','Number of valid fixes',50],['Explanation','Correctness justification',30],['Code Quality','Readability of fix',20]],
+      awards:['Bug Exterminator','Debugging Ace']
+    }
+  },
+  {
+    id:'c3', category:'Code',
+    title:'Reverse Coding Riddle',
+    summary:'Produce code that exactly matches given outputs; logic & precision matter.',
+    details:{
+      overview:'Output-driven coding puzzle — derive algorithm to match outputs.',
+      duration:'60 minutes', team:'Solo',
+      how:['Receive outputs & hints; write code to reproduce them exactly.'],
+      rules:['Exact match required (formatting & whitespace).','Multiple testcases.'],
+      benefits:['Encourages reverse-engineering & logical thinking.'],
+      requirements:['IDE/editor, prepared output cases.'],
+      judging:[['Correctness','Matches outputs',70],['Elegance','Simplicity of solution',30]],
+      awards:['Reverse Engineer','Output Master']
+    }
+  },
+  {
+    id:'c4', category:'Code',
+    title:'Code Golf',
+    summary:'Solve problems using the fewest characters of code possible.',
+    details:{
+      overview:'Participants minimize code length while passing all tests.',
+      duration:'60 minutes', team:'Solo',
+      how:['Write solutions; shorter valid code ranks higher.'],
+      rules:['Code must pass all tests; character count determines ranking.'],
+      benefits:['Improves deep language knowledge and creativity.'],
+      requirements:['IDE, verifier for char-count.'],
+      judging:[['Correctness','Passes tests',60],['Conciseness','Character count',40]],
+      awards:['Golf Champion','Tiny Coder']
+    }
+  },
+  {
+    id:'c5', category:'Code',
+    title:'SQL Showdown',
+    summary:'Write complex SQL queries to retrieve/transform data against a prepared DB.',
+    details:{
+      overview:'Database challenge testing joins, aggregates, and complex queries.',
+      duration:'60–90 minutes', team:'Solo',
+      how:['Solve a series of SQL tasks on provided schema and dataset.'],
+      rules:['Use provided DB; no external scripts.','Focus on correct output.'],
+      benefits:['Strengthens DB literacy for data roles.'],
+      requirements:['SQL environment (MySQL/SQLite), prepared datasets.'],
+      judging:[['Correctness','Accurate results',60],['Efficiency','Query performance',20],['Creativity','Elegant solutions',20]],
+      awards:['SQL Master','Query Pro']
+    }
+  },
+  {
+    id:'c6', category:'Code',
+    title:'API Challenge',
+    summary:'Build a small app using a provided API demonstrating creativity & usefulness.',
+    details:{
+      overview:'Participants craft mini-apps using an external API and present demos.',
+      duration:'3 hours', team:'2–4',
+      how:['Use provided API keys; develop frontend/backend and demo functionality.'],
+      rules:['Must use given API; credit third-party libraries.'],
+      benefits:['Practical integration & full-stack practice.'],
+      requirements:['Internet, laptops, API docs.'],
+      judging:[['Functionality','Works as intended',40],['Creativity','Usefulness',30],['Implementation','Code quality',20],['Presentation','Demo',10]],
+      awards:['API Innovator','App Builder']
+    }
+  },
+  {
+    id:'c7', category:'Code',
+    title:'Algorithm Relay Race',
+    summary:'Team-based multi-stage algorithm problem; each member completes a stage in sequence.',
+    details:{
+      overview:'Collaborative algorithm design where stages are chained across teammates.',
+      duration:'60–90 minutes', team:'3–4',
+      how:['Stages passed between teammates; final output validated.'],
+      rules:['Single workstation per team; role constraints enforced.'],
+      benefits:['Promotes team algorithms & coordination.'],
+      requirements:['Laptops, prepared multi-stage challenge.'],
+      judging:[['Correctness','Full pipeline works',50],['Speed','Time taken',30],['Teamwork','Coordination',20]],
+      awards:['Relay Champions','Team Algorithmists']
+    }
+  },
+  {
+    id:'c8', category:'Code',
+    title:'Scripting Sprint',
+    summary:'Automate tasks with shell/Python scripts (file ops, logs, scraping) under time pressure.',
+    details:{
+      overview:'Practical automation tasks that reflect day-to-day engineering needs.',
+      duration:'60 minutes', team:'Solo or pair',
+      how:['Complete multiple scripting challenges; submit scripts with comments.'],
+      rules:['Scripts must run on provided environment; document assumptions.'],
+      benefits:['Improves DevOps & automation skills.'],
+      requirements:['Terminal access, test datasets.'],
+      judging:[['Correctness','Task completion',50],['Efficiency','Runtime & simplicity',30],['Documentation','Comments & usage',20]],
+      awards:['Script Pro','Automation Ace']
+    }
+  },
+  {
+    id:'c9', category:'Code',
+    title:'Capture The Flag (CTF)',
+    summary:'Cybersecurity puzzles across categories — cryptography, web, reverse, forensics.',
+    details:{
+      overview:'Team competition to solve security challenges and capture flags.',
+      duration:'3–4 hours', team:'2–4',
+      how:['Solve staged challenges; submit flags to scoreboard.'],
+      rules:['Ethical constraints; work only on provided environment.'],
+      benefits:['Builds security skills & awareness; useful for research and placements.'],
+      requirements:['Secure lab network, prepared challenge environment, monitoring.'],
+      judging:[['Flags','Points by difficulty',60],['Creativity','Approach to solve',20],['Timing','Speed',20]],
+      awards:['CTF Champions','Security Squad']
+    }
+  },
+  {
+    id:'c10', category:'Code',
+    title:'Pair Programming Tournament',
+    summary:'Two-person teams alternate driver/navigator roles while solving coding tasks.',
+    details:{
+      overview:'Promotes collaboration, code review, and shared responsibility while solving problems.',
+      duration:'60–90 minutes', team:'2',
+      how:['Switch roles every 10 minutes; solve 2–3 challenges as pair.'],
+      rules:['Role-swap mandatory; both must contribute.'],
+      benefits:['Improves collaboration & real-world coding workflows.'],
+      requirements:['Single workstation per pair, timer to switch roles.'],
+      judging:[['Correctness','Solutions pass',50],['Collaboration','Role switching & teamwork',30],['Code Quality','Readable & maintainable',20]],
+      awards:['Pair Champions','Collaborative Coders']
+    }
+  }
+];
+
+/* Combine all events for easy rendering & search */
+let ALL_EVENTS = [].concat(AI_EVENTS, DESIGN_EVENTS, CODE_EVENTS);
+
+/* --- UI rendering & interaction --- */
+const eventsGrid = document.getElementById('eventsGrid');
+const searchInput = document.getElementById('search');
+const categoryFilter = document.getElementById('categoryFilter');
+const statsText = document.getElementById('statsText');
+const chipsDiv = document.getElementById('chips');
+
+function renderChips() {
+  const cats = ['All','AI','Design','Code'];
+  chipsDiv.innerHTML='';
+  cats.forEach(c=>{
+    const b = document.createElement('button'); b.className='cat-chip';
+    b.textContent=c; b.onclick=()=>{ document.getElementById('categoryFilter').value=c; filterAndRender(); };
+    chipsDiv.appendChild(b);
+  });
+}
+renderChips();
+
+function createCard(ev) {
+  const card = document.createElement('div'); card.className='card';
+  const h = document.createElement('h3'); h.textContent = ev.title; card.appendChild(h);
+  const meta = document.createElement('div'); meta.className='meta'; meta.textContent = `${ev.category} · ${ev.details.duration} · Team: ${ev.details.team}`; card.appendChild(meta);
+
+  const summary = document.createElement('div'); summary.className='open-line'; summary.textContent = ev.summary;
+
+  const actions = document.createElement('div'); actions.className='ev-actions';
+  const btnToggle = document.createElement('button'); btnToggle.className='small-btn'; btnToggle.textContent='Open Summary';
+  const btnDetail = document.createElement('button'); btnDetail.className='small-btn'; btnDetail.textContent='Full Details';
+  const btnReg = document.createElement('button'); btnReg.className='small-btn'; btnReg.textContent='Register'; btnReg.onclick = ()=> window.open('https://forms.gle/your-form-link','_blank');
+
+  btnToggle.onclick = ()=> {
+    const open = summary.classList.toggle('open');
+    btnToggle.textContent = open ? 'Close Summary' : 'Open Summary';
+    if(open) summary.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  btnDetail.onclick = ()=> openModal(ev);
+
+  actions.appendChild(btnDetail); actions.appendChild(btnToggle); actions.appendChild(btnReg);
+  card.appendChild(actions); card.appendChild(summary);
+  return card;
+}
+
+function filterAndRender() {
+  const q = searchInput.value.trim().toLowerCase();
+  const cat = categoryFilter.value;
+  const filtered = ALL_EVENTS.filter(ev=>{
+    const catMatch = (cat === 'All') || (ev.category === cat);
+    const qMatch = q === '' || ev.title.toLowerCase().includes(q) || ev.summary.toLowerCase().includes(q) ||
+                   ev.details.overview.toLowerCase().includes(q) || ev.details.how.join(' ').toLowerCase().includes(q);
+    return catMatch && qMatch;
+  });
+  eventsGrid.innerHTML = '';
+  filtered.forEach(ev => eventsGrid.appendChild(createCard(ev)));
+  statsText.textContent = `Showing: ${cat} · ${filtered.length} events`;
+  document.getElementById('totalCount').textContent = `${filtered.length} events`;
+  // highlight chips
+  Array.from(document.querySelectorAll('.cat-chip')).forEach(c=> c.classList.toggle('active', c.textContent===cat));
+}
+
+searchInput.addEventListener('input', filterAndRender);
+categoryFilter.addEventListener('change', filterAndRender);
+
+/* Initialize */
+filterAndRender();
+
+/* ---------- Modal builder ---------- */
+function openModal(ev){
+  const root = document.getElementById('modal-root'); root.innerHTML=''; root.style.display='block';
+  const bg = document.createElement('div'); bg.className='modal-bg';
+  const modal = document.createElement('div'); modal.className='modal';
+  const h = document.createElement('h3'); h.textContent = ev.title; modal.appendChild(h);
+
+  modal.appendChild(section('Overview', ev.details.overview));
+  modal.appendChild(section('Duration & Team', `Duration: ${ev.details.duration} · Team: ${ev.details.team}`));
+  modal.appendChild(listSection('How to Play', ev.details.how));
+  modal.appendChild(listSection('Rules', ev.details.rules));
+  modal.appendChild(twoColumn('Benefits', ev.details.benefits, 'Requirements', ev.details.requirements));
+
+  // Judging table
+  const jud = document.createElement('div'); jud.className='sec';
+  jud.innerHTML = `<strong>Judging Criteria</strong>`;
+  const table = document.createElement('table'); table.className='table';
+  const thead = document.createElement('thead'); thead.innerHTML = '<tr><th>Criteria</th><th>Description</th><th style="text-align:right">Marks</th></tr>'; table.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  (ev.details.judging||[]).forEach(r=>{
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent=r[0];
+    const td2 = document.createElement('td'); td2.textContent=r[1];
+    const td3 = document.createElement('td'); td3.style.textAlign='right'; td3.textContent=r[2];
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbody.appendChild(tr);
+  });
+  table.appendChild(tbody); jud.appendChild(table); modal.appendChild(jud);
+
+  // awards
+  const awards = document.createElement('div'); awards.className='sec'; awards.innerHTML = `<strong>Awards</strong><div style="color:var(--muted);margin-top:8px">${(ev.details.awards||[]).join(' · ')}</div>`; modal.appendChild(awards);
+
+  const actions = document.createElement('div'); actions.className='sec'; actions.style.display='flex'; actions.style.justifyContent='flex-end'; actions.style.gap='10px';
+  const close = document.createElement('button'); close.className='ghost'; close.textContent='Close';
+  const reg = document.createElement('button'); reg.className='btn'; reg.textContent='Register for this event';
+  close.onclick = ()=> { root.innerHTML=''; root.style.display='none'; };
+  reg.onclick = ()=> window.open('https://forms.gle/your-form-link','_blank');
+  actions.appendChild(close); actions.appendChild(reg);
+  modal.appendChild(actions);
+
+  bg.appendChild(modal); root.appendChild(bg);
+  bg.addEventListener('click', (e)=>{ if(e.target===bg){ root.innerHTML=''; root.style.display='none'; } });
+}
+
+function section(title, text){ const d=document.createElement('div'); d.className='sec'; d.innerHTML=`<strong>${title}:</strong><div style="color:var(--muted);margin-top:8px">${text}</div>`; return d; }
+function listSection(title, arr){ const d=document.createElement('div'); d.className='sec'; d.innerHTML=`<strong>${title}:</strong>`; const ul=document.createElement('ul'); ul.style.color='var(--muted)'; ul.style.marginTop='8px'; (arr||[]).forEach(s=>{ const li=document.createElement('li'); li.textContent=s; ul.appendChild(li); }); d.appendChild(ul); return d; }
+function twoColumn(t1,a1,t2,a2){ const d=document.createElement('div'); d.className='sec'; d.style.display='flex'; d.style.gap='18px'; d.innerHTML=`<div style="flex:1"><strong>${t1}:</strong><ul style="color:var(--muted);margin-top:8px">${(a1||[]).map(i=>'<li>'+i+'</li>').join('')}</ul></div><div style="flex:1"><strong>${t2}:</strong><ul style="color:var(--muted);margin-top:8px">${(a2||[]).map(i=>'<li>'+i+'</li>').join('')}</ul></div>`; return d; }
+
+/* ---------- Utilities ---------- */
+function downloadAll(){
+  const blob = new Blob([JSON.stringify({events:ALL_EVENTS},null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='shrishti-all-events.json'; a.click(); URL.revokeObjectURL(url);
+}
+function printPage(){ window.print(); }
+
+/* ---------- Countdown ---------- */
+(function countdown(){
+  // Set fest date here — modify as needed (YYYY, M-1, D, H, M, S)
+  const fest = new Date(2025, 11, 5, 9, 0, 0); // Dec 5, 2025 09:00
+  document.getElementById('fest-date').textContent = 'Date: ' + fest.toLocaleDateString();
+  const big = document.getElementById('big-count');
+  function update(){
+    const now = new Date(); const diff = fest - now;
+    if(diff <= 0){ big.textContent='Live!'; clearInterval(tid); return; }
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff/(1000*60*60))%24);
+    const mins = Math.floor((diff/(1000*60))%60);
+    const secs = Math.floor((diff/1000)%60);
+    big.textContent = `${String(days).padStart(2,'0')}d : ${String(hours).padStart(2,'0')}h : ${String(mins).padStart(2,'0')}m : ${String(secs).padStart(2,'0')}s`;
+  }
+  update(); const tid = setInterval(update,1000);
+})();
+
+/* ---------- Filters helper ---------- */
+function setFilter(cat, btn){
+  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById('categoryFilter').value = cat; filterAndRender();
+}
+
+/* ---------- Back to top ---------- */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', ()=>{ if(window.scrollY > 300) toTop.style.display='block'; else toTop.style.display='none'; });
+
+/* initial focus */
+document.getElementById('search').placeholder = 'Search events, keywords or judging criteria';
+
+</script>
+</body>
+</html>
